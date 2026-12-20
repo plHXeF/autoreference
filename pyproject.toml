@@ -7,7 +7,7 @@ name = "autoreference"
 version = "0.2.0a0"
 description = "Find, assess, and export possible scholarly citations for a claim."
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-MITNC-1.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "AutoReference contributors" }]

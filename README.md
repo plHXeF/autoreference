@@ -1,7 +1,7 @@
 # AutoReference
 
 [![Tests](https://github.com/plHXeF/autoreference/actions/workflows/tests.yml/badge.svg)](https://github.com/plHXeF/autoreference/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)](LICENSE)
 
 A portable agent skill that turns claims and TXT, DOCX, or TEX manuscripts into verified BibTeX references. No model API key required.
 
@@ -134,7 +134,7 @@ python scripts/build_release.py
 
 重构前完整版本保存在本地 `backups/`，附 SHA-256 和逐文件验证清单；Git 标签 `pre-skill-20261008-9251a73` 指向原提交。备份包含被 Git 忽略的资料，因此只在本地保存，不进入发布包或版本库。
 
-源码、skill、测试和安装器由 Git 管理；运行环境、浏览器会话、原稿、报告和备份均被忽略。当前仍为 alpha：校园访问与平台兼容性以验收记录为准。本项目采用 [MIT License](LICENSE)，允许使用、修改和分发；依赖库仍遵循各自许可证。
+源码、skill、测试和安装器由 Git 管理；运行环境、浏览器会话、原稿、报告和备份均被忽略。当前仍为 alpha：校园访问与平台兼容性以验收记录为准。本项目采用 [MITNC-1.0](LICENSE)，使用、修改和分发须遵守第 2 条的排除条款；依赖库仍遵循各自许可证。
 
 ## 项目结构
 
