@@ -8,7 +8,9 @@ from autoreference.documents import parse_document, read_bibtex
 
 def test_txt_preserves_positions_and_raw_references(tmp_path):
     file = tmp_path / "paper.txt"
-    file.write_text("移位窗口建立跨区域联系。[1]\n\n参考文献\n[1] Liu et al. Swin. 2021.\n")
+    file.write_text(
+        "移位窗口建立跨区域联系。[1]\n\n参考文献\n[1] Liu et al. Swin. 2021.\n", encoding="utf-8"
+    )
     digest = hashlib.sha256(file.read_bytes()).hexdigest()
     result = parse_document(path=file)
     assert result["claims"][0]["location"] == "paragraph:1"
@@ -58,7 +60,8 @@ Context \cite{original}.
 \end{document}""")
     (root / "chapter.tex").write_text(r"Second claim. \input{main}")
     (root / "refs.bib").write_text(
-        "@article{original, title={A title}, author={张三 and Jane Doe}, year={2020}}"
+        "@article{original, title={A title}, author={张三 and Jane Doe}, year={2020}}",
+        encoding="utf-8",
     )
     (tmp_path / "outside.tex").write_text("Private outside text")
     result = parse_document(path=root / "main.tex")

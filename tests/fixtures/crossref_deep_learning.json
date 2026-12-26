@@ -1,0 +1,19 @@
+{
+  "message": {
+    "items": [
+      {
+        "DOI": "10.1038/nature14539",
+        "URL": "https://doi.org/10.1038/nature14539",
+        "title": ["Deep learning"],
+        "author": [
+          {"given": "Yann", "family": "LeCun"},
+          {"given": "Yoshua", "family": "Bengio"},
+          {"given": "Geoffrey", "family": "Hinton"}
+        ],
+        "container-title": ["Nature"],
+        "published-print": {"date-parts": [[2015, 5, 28]]},
+        "type": "journal-article"
+      }
+    ]
+  }
+}

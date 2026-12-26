@@ -64,11 +64,11 @@ def _extract_json(text: str) -> dict[str, Any]:
 class LLMClient:
     """Model adapter with Responses API and OpenAI-compatible fallback modes."""
 
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, client: AsyncOpenAI | None = None) -> None:
         if not settings.openai_api_key:
             raise ValueError("OPENAI_API_KEY is not configured")
         self.settings = settings
-        self.client = AsyncOpenAI(
+        self.client = client if client is not None else AsyncOpenAI(
             api_key=settings.openai_api_key,
             base_url=settings.openai_base_url,
             timeout=settings.request_timeout_seconds,

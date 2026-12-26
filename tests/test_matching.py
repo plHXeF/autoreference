@@ -10,7 +10,7 @@ def paper(source, **kwargs):
 
 def test_missing_doi_title_match_and_conflicts():
     merged = deduplicate(
-        [paper("openalex", doi="10.1/a", volume="1"), paper("anysearch", volume="2")]
+        [paper("openalex", doi="10.1000/a", volume="1"), paper("anysearch", volume="2")]
     )
     assert len(merged) == 1
     assert merged[0].sources == ["openalex", "anysearch"]
@@ -20,7 +20,7 @@ def test_missing_doi_title_match_and_conflicts():
 
 
 def test_different_dois_are_never_merged():
-    assert len(deduplicate([paper("a", doi="10.1/a"), paper("b", doi="10.1/b")])) == 2
+    assert len(deduplicate([paper("a", doi="10.1000/a"), paper("b", doi="10.1000/b")])) == 2
 
 
 def test_different_years_without_doi_are_not_merged():

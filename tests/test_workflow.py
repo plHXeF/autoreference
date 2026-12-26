@@ -162,7 +162,7 @@ async def test_fabricated_quote_rejected(tmp_path):
 def test_existing_bibtex_keys_aliases_and_chinese_are_preserved(tmp_path):
     file = tmp_path / "paper.tex"
     (tmp_path / "refs.bib").write_text(
-        "@article{oldkey,title={中文论文},author={张三},year={2020}}"
+        "@article{oldkey,title={中文论文},author={张三},year={2020}}", encoding="utf-8"
     )
     file.write_text(
         r"\begin{document}Existing claim \cite{oldkey}.\bibliography{refs}\end{document}"
@@ -173,10 +173,10 @@ def test_existing_bibtex_keys_aliases_and_chinese_are_preserved(tmp_path):
     }
     result = finalize(tmp_path / "task", {"skipped_claims": skipped})
     assert result["reference_count"] == 1
-    bib = bibtexparser.loads((tmp_path / "task" / "references.bib").read_text())
+    bib = bibtexparser.loads((tmp_path / "task" / "references.bib").read_text(encoding="utf-8"))
     assert bib.entries[0]["ID"] == "oldkey"
     assert bib.entries[0]["author"] == "张三"
-    report = json.loads((tmp_path / "task" / "report.json").read_text())
+    report = json.loads((tmp_path / "task" / "report.json").read_text(encoding="utf-8"))
     assert report["existing"][0]["metadata_status"] == "unverified"
 
 

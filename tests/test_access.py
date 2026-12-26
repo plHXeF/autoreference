@@ -50,14 +50,21 @@ def test_login_reuses_dedicated_profile_and_reset_is_scoped(tmp_path, monkeypatc
     assert not profile.exists()
 
 
-def test_reset_refuses_unmanaged_and_linked_directories(tmp_path):
+def test_reset_refuses_unmanaged_and_linked_directories(tmp_path, monkeypatch):
     directory = tmp_path / "unmanaged"
     directory.mkdir()
     (directory / "private").write_text("keep")
     with pytest.raises(ValueError, match="unmanaged"):
         access.reset(Settings(access_dir=str(directory)))
     linked = tmp_path / "linked"
-    linked.symlink_to(directory, target_is_directory=True)
+    try:
+        linked.symlink_to(directory, target_is_directory=True)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) != 1314:
+            raise
+        # Windows accounts without link privileges can still test the refusal path.
+        is_link = type(linked).is_symlink
+        monkeypatch.setattr(type(linked), "is_symlink", lambda p: p == linked or is_link(p))
     with pytest.raises(ValueError, match="symbolic"):
         access.initialize(Settings(access_dir=str(linked)))
 

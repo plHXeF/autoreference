@@ -17,7 +17,7 @@ class FakeProvider:
                 source=self.name,
                 title="Swin Transformer for geological image analysis",
                 abstract="Shifted windows model local and cross-window context.",
-                doi="10.1/swin",
+                doi="10.1000/swin",
                 year=2021,
             )
         ]

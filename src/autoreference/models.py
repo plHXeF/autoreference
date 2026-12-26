@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+import re
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -80,12 +81,15 @@ class ReferenceCandidate(BaseModel):
     def normalize_doi(cls, value: str | None) -> str | None:
         if not value:
             return None
-        doi = value.strip()
-        for prefix in ("https://doi.org/", "http://doi.org/", "doi:"):
-            if doi.lower().startswith(prefix):
-                doi = doi[len(prefix) :]
-                break
-        return doi.lower() or None
+        doi = re.sub(r"^doi:\s*", "", value.strip(), flags=re.I)
+        if re.match(r"^https?://(?:dx\.)?doi\.org/", doi, re.I):
+            doi = unquote(urlsplit(doi).path[1:])
+        doi = doi.rstrip(".,;:")
+        while doi.endswith(")") and doi.count(")") > doi.count("("):
+            doi = doi[:-1].rstrip(".,;:")
+        if not re.fullmatch(r"10\.[0-9]{4,9}/\S+", doi):
+            return None
+        return doi.lower()
 
     @field_validator("url", "source_id")
     @classmethod

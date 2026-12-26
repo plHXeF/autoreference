@@ -128,6 +128,12 @@ python scripts/build_release.py
 
 发布包位于 `dist/autoreference-skill-0.2.0a0.zip`，只包含 skill、安装器、wheel 和说明，不包含备份、凭据或论文资料。开发测试使用模拟 API，不消耗模型费用；在线检索、真实校园登录和跨平台安装另行验收。
 
+可选的公开检索测试使用固定书目《Deep learning》（DOI `10.1038/nature14539`），默认跳过。
+在 PowerShell 中设置 `$env:AUTOREFERENCE_LIVE_TEST = "1"` 后，运行
+`python -m pytest -m live`，也可用 `-k crossref` 或 `-k openalex` 单独检查一个来源。
+测试使用无密钥请求，网络错误和限流会直接报告。此前 Windows CLI 样例命中 Crossref，
+OpenAlex 返回 HTTP 429。离线回归使用 `tests/fixtures/` 的模拟记录。
+
 [架构说明](docs/architecture.md) · [验收记录](docs/validation.md)
 
 ## 版本与恢复

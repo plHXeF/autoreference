@@ -54,6 +54,7 @@ include = ["src", "tests", "skills", "scripts", "docs", "README.md", "LICENSE", 
 addopts = "-q"
 testpaths = ["tests"]
 asyncio_mode = "auto"
+markers = ["live: opt-in tests that call public, no-key scholarly APIs"]
 
 [tool.ruff]
 line-length = 100

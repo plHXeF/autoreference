@@ -27,11 +27,11 @@ def test_web_health_root_and_export() -> None:
                         "title": "A test reference",
                         "authors": ["A Researcher"],
                         "year": 2026,
-                        "doi": "10.1/test",
+                        "doi": "10.1000/test",
                     }
                 ]
             },
         )
         assert exported.status_code == 200
         assert "@misc" in exported.text
-        assert "10.1/test" in exported.text
+        assert "10.1000/test" in exported.text

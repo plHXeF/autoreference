@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import re
+import unicodedata
 from collections.abc import Iterable
 from difflib import SequenceMatcher
 
@@ -10,7 +10,8 @@ from autoreference.models import ReferenceCandidate
 
 
 def normalized_title(title: str) -> str:
-    return re.sub(r"[^\w]", "", title.casefold())
+    normalized = unicodedata.normalize("NFKC", title).casefold()
+    return "".join(character for character in normalized if character.isalnum())
 
 
 def same_record(left: ReferenceCandidate, right: ReferenceCandidate) -> str | None:
@@ -60,7 +61,9 @@ def merge_candidate(
         "pages",
     ):
         value = getattr(right, field)
-        if not data.get(field) and value:
+        if (field == "abstract" and len(value) > len(left.abstract)) or (
+            not data.get(field) and value
+        ):
             data[field] = value
         elif (
             field in {"title", "authors", "year", "journal", "volume", "issue", "pages"}

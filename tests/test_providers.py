@@ -32,7 +32,7 @@ async def test_openalex_maps_api_record() -> None:
                         "id": "https://openalex.org/W1",
                         "display_name": "Core image analysis",
                         "publication_year": 2023,
-                        "doi": "https://doi.org/10.1/example",
+                        "doi": "https://doi.org/10.1000/example",
                         "abstract_inverted_index": {"Useful": [0], "evidence": [1]},
                         "authorships": [{"author": {"display_name": "Ada Stone"}}],
                         "primary_location": {
@@ -52,7 +52,7 @@ async def test_openalex_maps_api_record() -> None:
         await provider.close()
     assert results[0].title == "Core image analysis"
     assert results[0].abstract == "Useful evidence"
-    assert results[0].doi == "10.1/example"
+    assert results[0].doi == "10.1000/example"
 
 
 async def test_crossref_maps_api_record_and_strips_markup() -> None:
@@ -63,8 +63,8 @@ async def test_crossref_maps_api_record_and_strips_markup() -> None:
                 "message": {
                     "items": [
                         {
-                            "DOI": "10.2/example",
-                            "URL": "https://doi.org/10.2/example",
+                            "DOI": "10.2000/example",
+                            "URL": "https://doi.org/10.2000/example",
                             "title": ["A useful paper"],
                             "abstract": "<jats:p>Some evidence.</jats:p>",
                             "author": [{"given": "Lin", "family": "Chen"}],

@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "display_name": "Deep Learning.",
+      "publication_year": 2015,
+      "doi": "https://doi.org/10.1038/NATURE14539",
+      "abstract_inverted_index": {
+        "Deep": [0],
+        "learning": [1],
+        "discovers": [2],
+        "intricate": [3],
+        "structure": [4],
+        "in": [5],
+        "large": [6],
+        "data": [7],
+        "sets.": [8]
+      },
+      "authorships": [
+        {"author": {"display_name": "Yann LeCun"}},
+        {"author": {"display_name": "Yoshua Bengio"}},
+        {"author": {"display_name": "Geoffrey Hinton"}}
+      ],
+      "primary_location": {
+        "landing_page_url": "https://doi.org/10.1038/nature14539",
+        "source": {"display_name": "Nature"}
+      },
+      "type": "article"
+    }
+  ]
+}

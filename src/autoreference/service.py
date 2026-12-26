@@ -4,7 +4,7 @@ import asyncio
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from autoreference.matching import deduplicate
+from autoreference.matching import deduplicate, normalized_title
 from autoreference.models import (
     CitationAssessment,
     ReferenceCandidate,
@@ -19,22 +19,64 @@ if TYPE_CHECKING:
     from autoreference.llm import LLMClient
 
 
+_GENERIC_ENGLISH_TOKENS = {
+    "about",
+    "allows",
+    "based",
+    "between",
+    "from",
+    "into",
+    "model",
+    "models",
+    "paper",
+    "study",
+    "that",
+    "their",
+    "this",
+    "using",
+    "with",
+}
+
+
+def _meaningful_tokens(value: str) -> set[str]:
+    return search_tokens(value) - _GENERIC_ENGLISH_TOKENS
+
+
 def heuristic_assessment(claim: str, candidate: ReferenceCandidate) -> CitationAssessment:
-    claim_tokens = search_tokens(claim)
-    candidate_tokens = search_tokens(f"{candidate.title} {candidate.abstract}")
-    overlap = len(claim_tokens & candidate_tokens)
-    denominator = max(1, min(len(claim_tokens), 18))
-    score = min(60, round(overlap / denominator * 100))
+    claim_tokens = _meaningful_tokens(claim)
+    title_tokens = _meaningful_tokens(candidate.title)
+    abstract_tokens = _meaningful_tokens(candidate.abstract)
+    metadata_tokens = _meaningful_tokens(
+        " ".join(
+            [
+                *candidate.authors,
+                candidate.journal or "",
+                str(candidate.year or ""),
+                candidate.doi or "",
+            ]
+        )
+    )
+    weighted_matches = sum(
+        3 if token in title_tokens else 2 if token in metadata_tokens else 1
+        for token in claim_tokens
+        if token in title_tokens or token in metadata_tokens or token in abstract_tokens
+    )
+    score = min(85, round(weighted_matches / max(1, len(claim_tokens) * 3) * 100))
+
+    normalized_claim = normalized_title(claim)
+    normalized_candidate_title = normalized_title(candidate.title)
+    if len(normalized_candidate_title) >= 8 and normalized_candidate_title in normalized_claim:
+        score = max(score, 85)
+
     caveats = ["LLM assessment was not used; verify the abstract and full text manually."]
     if not candidate.abstract:
         caveats.append("No abstract was returned by the source.")
-        score = min(score, 35)
     return CitationAssessment(
         can_cite=False,
         relevance_score=score,
         reason=(
-            "Keyword-overlap fallback score; this is not evidence that the paper supports "
-            "the claim."
+            "Weighted title, metadata, and abstract match; this ranks candidates but does not "
+            "prove that the paper supports the claim."
         ),
         caveats=caveats,
         assessed_by="local-heuristic",
